@@ -79,7 +79,7 @@ if [ -d "$PRIVATE_REPO/claude/skills" ]; then
     [ -d "$skill" ] && ln -sfn "$skill" ~/.claude/skills/"$(basename "$skill")"
   done
 fi
-# work プロファイル専用スキル（PR を draft で作る creating-pr など）
+# work プロファイル専用スキル
 if [ "$PROFILE" = "work" ] && [ -d "$PRIVATE_REPO/claude/skills-work" ]; then
   for skill in "$PRIVATE_REPO"/claude/skills-work/*/; do
     [ -d "$skill" ] && ln -sfn "$skill" ~/.claude/skills/"$(basename "$skill")"
