@@ -79,6 +79,12 @@ if [ -d "$PRIVATE_REPO/claude/skills" ]; then
     [ -d "$skill" ] && ln -sfn "$skill" ~/.claude/skills/"$(basename "$skill")"
   done
 fi
+# work プロファイル専用スキル（PR を draft で作る creating-pr など）
+if [ "$PROFILE" = "work" ] && [ -d "$PRIVATE_REPO/claude/skills-work" ]; then
+  for skill in "$PRIVATE_REPO"/claude/skills-work/*/; do
+    [ -d "$skill" ] && ln -sfn "$skill" ~/.claude/skills/"$(basename "$skill")"
+  done
+fi
 
 # herdr: work用のヘルパースクリプト(private側で管理)をリンク
 # ~/.config/herdr にはherdr自身が書くsocket/log/state類があるため、ディレクトリごとではなくファイル単位
