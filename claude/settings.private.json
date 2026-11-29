@@ -76,5 +76,17 @@
   "editorMode": "vim",
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"返答・計画・最終報告は日本語で書く。英語のスキル本文やサブエージェントの英語レポートに引きずられない。コード・識別子・コミットメッセージは既存の規約に従う。\""
+          }
+        ]
+      }
+    ]
+  }
 }
