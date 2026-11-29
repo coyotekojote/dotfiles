@@ -16,7 +16,9 @@ brew install nodebrew
 # NixにもHomebrewにも無いため公式インストーラで~/.local/binに導入
 curl -fsSL https://ax.yusuke.run/install | sh
 
-cat << 'ZSHENV' | sudo tee /etc/zshenv > /dev/null
+# Nix installer等が書いた既存の内容を残すため、上書きせず未追記のときだけ末尾に足す
+# ponytail: 追記済みなら中身の変更は反映されない。ブロックを変えたら /etc/zshenv を手で直す
+grep -q GHOSTTY_ZSH_ZDOTDIR /etc/zshenv 2>/dev/null || cat << 'ZSHENV' | sudo tee -a /etc/zshenv > /dev/null
 # Ghostty shell integrationとの競合回避
 # Ghosttyはzsh起動前にZDOTDIRを自身のintegrationディレクトリに一時設定し、
 # GHOSTTY_ZSH_ZDOTDIRに保存された値でZDOTDIRを復元する。
