@@ -32,6 +32,16 @@ claude-in-chrome でアプリを開き、**変更が伝わる状態**まで操�
   `el.dispatchEvent(new WheelEvent('wheel', {deltaY: -100, clientX, clientY, bubbles: true, cancelable: true}))`
   （`computer` の scroll はアプリ独自の wheel ハンドラに届かないことがある）
 
+#### スマホ・タブレット向け（レスポンシブ）の変更
+
+claude-in-chrome ではデバイス幅やタッチを再現できないので、Playwright で幅ごとに撮る。
+
+- `playwright-core` が入っていれば、`chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" })` でシステムの Chrome を使う（ブラウザの追加ダウンロード不要）
+- `browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })` で開く。iPhone なら 375×667・430×932、iPad なら縦 820×1180・横 1180×820
+- 操作は `locator.click()` で実際にタップする。`dispatchEvent('click')` は他の要素に覆われていても押せてしまい、「覆われてタップできない」不具合を見逃す
+- `document.documentElement.scrollWidth` が画面幅と同じかを確かめ、横へのはみ出しを検出する
+- スクリプトはリポジトリ直下に一時的に置かないと `playwright-core` を解決できない。撮影後に消す
+
 ### 3. PRに添付する
 
 `gh` CLI は画像アップロードに対応していない。ChromeでPRページを開き、
