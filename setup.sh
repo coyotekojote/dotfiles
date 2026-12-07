@@ -41,6 +41,10 @@ ln -s ~/ghq/github.com/coyotekojote/dotfiles/nvim ~/.config/
 mkdir -p ~/.config/hunk
 ln -sfn ~/ghq/github.com/coyotekojote/dotfiles/hunk/config.toml ~/.config/hunk/config.toml
 
+# rex: Rex自身が同ディレクトリに書くファイルを取り込まないよう、init.luaのみリンク
+mkdir -p ~/.config/rex
+ln -sfn ~/ghq/github.com/coyotekojote/dotfiles/rex/init.lua ~/.config/rex/init.lua
+
 # Create symlinks for Claude Code
 mkdir -p ~/.claude
 ln -s ~/ghq/github.com/coyotekojote/dotfiles/claude/CLAUDE.md ~/.claude/CLAUDE.md
