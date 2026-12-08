@@ -1,0 +1,7 @@
+# グローバル gitignore（.gitconfig の core.excludesfile = ~/.gitignore にリンクされる）
+# 全リポジトリで無視したいもの。リポジトリ固有のものは各リポジトリの .gitignore に書く
+
+.DS_Store
+
+# Claude Code の `claude --worktree` が作る worktree（rwt / opening-claude-in-rex-tab で使う）
+.claude/worktrees/

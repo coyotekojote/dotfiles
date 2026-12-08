@@ -31,6 +31,8 @@
 
 - グローバルの`.gitconfig`を管理
 - ghqはSSHをデフォルトで使用（`url.insteadOf`設定）
+- 全リポジトリ共通の gitignore は `gitignore_global`（`~/.gitignore` にリンクし、`core.excludesfile` で読む）
+  - `claude --worktree` が作る `.claude/worktrees/` を無視する
 - 端末固有の設定等、git管理したくない項目がある場合には `~/.gitconfig-local` を作成してその中に記載する
   - 例: 特定ディレクトリでは別のgitconfigを読み込みたい場合
     ```gitconfig

@@ -39,6 +39,8 @@ fi
 ZSHENV
 
 ln -s ~/ghq/github.com/coyotekojote/dotfiles/.gitconfig ~/.gitconfig
+# グローバル gitignore（.gitconfig の core.excludesfile）。リポジトリ直下の .gitignore と区別するため別名で置く
+ln -sfn ~/ghq/github.com/coyotekojote/dotfiles/gitignore_global ~/.gitignore
 ln -s ~/ghq/github.com/coyotekojote/dotfiles/zsh ~/.config/
 [ "$ROLE" = "desktop" ] && ln -s ~/ghq/github.com/coyotekojote/dotfiles/ghostty ~/.config/
 ln -s ~/ghq/github.com/coyotekojote/dotfiles/mise ~/.config/
