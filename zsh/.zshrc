@@ -30,6 +30,13 @@ alias nv='nvim'
 # claude
 alias cl='claude'
 
+# Rex: リポジトリ名の Rex セッションに新しいタブを開き、worktree 上で Claude Code を起動する
+# 例: rwt papyrus fix-auth "認証のバグを直して"
+rwt() {
+  [ $# -ge 2 ] || { echo "usage: rwt REPO WORKTREE [PROMPT]" >&2; return 2; }
+  ~/ghq/github.com/coyotekojote/dotfiles/claude/skills/opening-claude-in-rex-tab/scripts/open-claude-tab.sh -s -w "$2" "$1" "${@:3}"
+}
+
 # gitのブランチ情報を表示する
 autoload -Uz vcs_info
 precmd_vcs_info() { vcs_info }

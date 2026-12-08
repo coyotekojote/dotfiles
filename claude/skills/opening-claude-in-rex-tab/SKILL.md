@@ -10,10 +10,11 @@ Rex 上で動いているとき（`REX_BLOCK` が設定されているとき）�
 ## 起動する
 
 ```bash
-~/.claude/skills/opening-claude-in-rex-tab/scripts/open-claude-tab.sh [-w WORKTREE名] REPO [PROMPT]
+~/.claude/skills/opening-claude-in-rex-tab/scripts/open-claude-tab.sh [-s] [-w WORKTREE名] REPO [PROMPT]
 ```
 
 - `REPO`: 絶対パス、または ghq のリポジトリ名（`pAIfu_viewer`、`coyotekojote/dotfiles` など。末尾が一致すれば通る）
+- `-s`: 今のセッションではなく、リポジトリ名の Rex セッションにタブを開く（無ければ作り、最初のタブ `main` は本体の作業ツリーのシェルにする）。別リポジトリの作業を頼まれたときは付ける。今のリポジトリの作業なら付けない
 - `-w`: worktree 名。作業内容がわかる短い英小文字のケバブケースにする（例: `issue-80`、`fix-sync`）。省略すると `tab-<日時>`
 - `PROMPT`: 起動した Claude への最初の指示。省略すると指示なしで起動する
 
@@ -21,7 +22,7 @@ Rex 上で動いているとき（`REX_BLOCK` が設定されているとき）�
 
 - 必ず `claude --worktree` で worktree を分けて起動する。本体の作業ツリーと衝突させないため
 - `--focus=false` で開くので、表示は起点のタブのまま変わらない
-- タブ名とセッション名は `<リポジトリ名>:<worktree名>` にする
+- タブ名と Claude のセッション名は `<リポジトリ名>:<worktree名>` にする
 - Claude が終了してもタブは閉じない（`--keep-open`）。起動に失敗したときのエラーを読むため
 - 出力の JSON に入っている `window_id` と `block_ids[0]` を、あとで状況を確認するときに使う
 

@@ -1,5 +1,13 @@
 #!/usr/bin/env bash
 
+# マシンの役割: desktop（普段使い。GUIアプリも入れる）か server（Rex上でエージェントを動かす常時起動機）
+# ~/.dotfiles-profile（private/work: 誰のための設定か）とは別の軸
+if [ ! -f "$HOME/.dotfiles-role" ]; then
+  read -rp "This machine's role (desktop/server): " role
+  echo "$role" > "$HOME/.dotfiles-role"
+fi
+ROLE=$(cat "$HOME/.dotfiles-role")
+
 # Nix (https://determinate.systems/nix-installer/)
 # curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 # 上記でNixをインストール後、新しいシェルを開いてから以下を実行
@@ -9,7 +17,7 @@
 nix run home-manager/master -- switch --flake ~/ghq/github.com/coyotekojote/dotfiles/nix#coyotekojote --impure
 
 # Homebrew（Nixにないものの補完用）
-brew install --cask ghostty
+[ "$ROLE" = "desktop" ] && brew install --cask ghostty
 brew install nodebrew
 
 # ax — AI時代のcurl（https://github.com/yusukebe/ax）
@@ -32,7 +40,7 @@ ZSHENV
 
 ln -s ~/ghq/github.com/coyotekojote/dotfiles/.gitconfig ~/.gitconfig
 ln -s ~/ghq/github.com/coyotekojote/dotfiles/zsh ~/.config/
-ln -s ~/ghq/github.com/coyotekojote/dotfiles/ghostty ~/.config/
+[ "$ROLE" = "desktop" ] && ln -s ~/ghq/github.com/coyotekojote/dotfiles/ghostty ~/.config/
 ln -s ~/ghq/github.com/coyotekojote/dotfiles/mise ~/.config/
 ln -s ~/ghq/github.com/coyotekojote/dotfiles/sheldon ~/.config/
 ln -s ~/ghq/github.com/coyotekojote/dotfiles/nvim ~/.config/
@@ -44,6 +52,14 @@ ln -sfn ~/ghq/github.com/coyotekojote/dotfiles/hunk/config.toml ~/.config/hunk/c
 # rex: Rex自身が同ディレクトリに書くファイルを取り込まないよう、init.luaのみリンク
 mkdir -p ~/.config/rex
 ln -sfn ~/ghq/github.com/coyotekojote/dotfiles/rex/init.lua ~/.config/rex/init.lua
+
+# rex CLI: Rex内のターミナルではREX_BIN_DIRがPATHに入るが、ssh等の外からも使えるよう~/.local/binにリンク
+# Versions/Current を指すので、Rexが更新されてもリンクは張り直さなくてよい
+REX_APP_BIN="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+if [ -x "$REX_APP_BIN" ]; then
+  mkdir -p ~/.local/bin
+  ln -sfn "$REX_APP_BIN" ~/.local/bin/rex
+fi
 
 # Create symlinks for Claude Code
 mkdir -p ~/.claude
@@ -91,6 +107,13 @@ if [ "$PROFILE" = "work" ] && [ -d "$PRIVATE_REPO/claude/skills-work" ]; then
   done
 fi
 
+# Rex公式スキル: 中身は「rex __internal skill を実行せよ」というスタブで、Rex本体の更新に追従するため
+# リポジトリでは持たず rex skill setup に置かせる。SessionStart フックは settings.*.json で管理済みなので、
+# ここでは追加済みと判定されて設定ファイルは書き換わらない
+if command -v rex >/dev/null 2>&1 || [ -x ~/.local/bin/rex ]; then
+  PATH="$HOME/.local/bin:$PATH" rex skill setup --agent claude
+fi
+
 # herdr: work用のヘルパースクリプト(private側で管理)をリンク
 # ~/.config/herdr にはherdr自身が書くsocket/log/state類があるため、ディレクトリごとではなくファイル単位
 if [ "$PROFILE" = "work" ] && [ -d "$PRIVATE_REPO/herdr" ]; then
@@ -111,5 +134,12 @@ EOF
 fi
 
 # Raycast Script Commands
-mkdir -p ~/.config/raycast
-ln -s ~/ghq/github.com/coyotekojote/dotfiles/raycast/script ~/.config/raycast/script
+if [ "$ROLE" = "desktop" ]; then
+  mkdir -p ~/.config/raycast
+  ln -s ~/ghq/github.com/coyotekojote/dotfiles/raycast/script ~/.config/raycast/script
+fi
+
+# server: 電源接続中はスリープさせない（ディスプレイのスリープは許可）。エージェントの長時間作業を止めないため
+if [ "$ROLE" = "server" ]; then
+  sudo pmset -c sleep 0 disksleep 0
+fi

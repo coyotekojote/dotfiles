@@ -45,6 +45,15 @@
   - work: [dotfiles-private](https://github.com/coyotekojote/dotfiles-private)（非公開）の `claude/settings.work.json`
 - 非公開のスキル等は dotfiles-private を隣にcloneしておくと `setup.sh` が重ねてリンクする
 
+### Rex
+
+- 設定は `rex/init.lua`（`~/.config/rex/init.lua` にリンク）
+- `setup.sh` が `rex` コマンドを `~/.local/bin` にリンクし、`rex skill setup` で Rex 公式スキルを入れる
+  - Rex がセッション開始時に文脈を渡す SessionStart フックは `claude/settings.*.json` で管理
+- 並行作業は「リポジトリ = Rex セッション、タスク = タブ（git worktree + Claude Code）」で分ける
+  - `rwt REPO WORKTREE [PROMPT]` でリポジトリ名のセッションにタブを開いて Claude を起動
+  - Claude からは `opening-claude-in-rex-tab` スキルで同じことができる
+
 ## 使い方
 
 ### 初期設定時
@@ -57,3 +66,6 @@
 3. このリポジトリをローカルにclone（ghqを使用する想定）
    - 非公開設定を使う場合は [dotfiles-private](https://github.com/coyotekojote/dotfiles-private) も同じ階層にclone
 4. `bash setup.sh` を実行
+   - 初回にマシンのプロファイル（`private` / `work`）と役割（`desktop` / `server`）を聞かれる
+     - プロファイル（`~/.dotfiles-profile`）: 誰のための設定か。Claude の settings と非公開スキルを切り替える
+     - 役割（`~/.dotfiles-role`）: `desktop` は普段使いの Mac で、GUI アプリ（ghostty、Raycast）も入れる。`server` は Rex 上でエージェントを動かす常時起動機で、GUI アプリを入れず、電源接続中はスリープしない
