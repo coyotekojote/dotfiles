@@ -12,23 +12,7 @@ setopt hist_ignore_dups
 setopt share_history
 
 # alias
-
-alias ll='ls -la'
-
-# git
-alias gch='git checkout'
-alias gd='git diff'
-alias gdno='git diff --name-only'
-alias gcm='git commit'
-alias gl='git log'
-alias glp='git log -p'
-alias gpo='git push origin HEAD'
-
-# neovim
-alias nv='nvim'
-
-# claude
-alias cl='claude'
+source ~/ghq/github.com/coyotekojote/dotfiles/zsh/alias.zsh
 
 # Rex: リポジトリ名の Rex セッションに新しいタブを開き、worktree 上で Claude Code を起動する
 # 例: rwt papyrus fix-auth "認証のバグを直して"
