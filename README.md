@@ -10,6 +10,7 @@
   - パッケージ追加後は `home-manager switch --flake ~/ghq/github.com/coyotekojote/dotfiles/nix#coyotekojote --impure` を実行
     - `--impure` は `home.nix` が環境変数を参照するため必須
   - `nix flake update` でパッケージ更新
+  - GUI・メディア系のパッケージは役割（`~/.dotfiles-role`）が `desktop` のときだけ入る。`server` は最小構成
 - [Homebrew](https://brew.sh/ja/) — Nixにないもの（GUIアプリ等）の補完用
 - [mise](https://mise.jdx.dev/) — Ruby等ランタイムのバージョン管理
 
@@ -25,7 +26,7 @@
   - [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) — 入力中に履歴ベースの候補をグレー表示
   - [zsh-completions](https://github.com/zsh-users/zsh-completions) — 追加のTab補完定義
 - 端末固有の設定等、git管理したくない項目がある場合には `/zsh/.zshrc.local` を作成してその中に記載する
-- `Control + ]` でghq配下のリポジトリを検索できる
+- `Control + ]` でghq配下のリポジトリ、`Control + R` でコマンド履歴をpecoで検索できる（`zsh/peco.zsh`。peco/ghq未導入なら何もしない）
 
 ### git
 

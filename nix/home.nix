@@ -14,6 +14,14 @@ let
     then lib.strings.trim (builtins.readFile profileFile)
     else "private";
   isPrivate = profile == "private";
+
+  # マシンの役割（~/.dotfiles-role: desktop / server）。GUI・メディア系は desktop のみ
+  roleFile = "${homeDirectory}/.dotfiles-role";
+  role =
+    if builtins.pathExists roleFile
+    then lib.strings.trim (builtins.readFile roleFile)
+    else "desktop";
+  isDesktop = role == "desktop";
 in {
   home.username = username;
   home.homeDirectory = homeDirectory;
@@ -28,11 +36,6 @@ in {
     peco
     sheldon
     tree
-    yt-dlp
-    rclone
-    hugo
-    gemini-cli
-    herdr
     hunk
 
     # Editor
@@ -40,9 +43,15 @@ in {
 
     # Dev tools
     mise
+  ]
+  # desktopのみ（serverには入れない）
+  ++ lib.optionals isDesktop [
+    herdr
+    yt-dlp
+    rclone
+    hugo
+    gemini-cli
     deno
-
-    # Media
     ffmpeg
 
     # Container
@@ -50,8 +59,8 @@ in {
     docker
     docker-compose
   ]
-  # privateマシンのみ
-  ++ lib.optionals isPrivate [
+  # privateかつdesktopのみ
+  ++ lib.optionals (isPrivate && isDesktop) [
     # GUI
     anki-bin
   ];
