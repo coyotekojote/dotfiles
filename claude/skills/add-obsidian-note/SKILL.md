@@ -38,8 +38,6 @@ allowed-tools: Write, Read, Glob
    ---
    created: YYYY-MM-DD
    source: claude-code
-   tags:
-     - claudeメモ
    ---
 
    # タイトル
