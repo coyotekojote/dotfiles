@@ -10,11 +10,11 @@ allowed-tools: Write, Read, Glob
 
 # 読みたい本メモ
 
-読みたい本の情報をObsidian vaultのinboxフォルダに保存します。
+読みたい本の情報をObsidian vaultのルート直下に保存します。
 
 ## 保存先
 
-`~/ghq/github.com/coyotekojote/obsidian-vault/inbox/`
+`~/ghq/github.com/coyotekojote/obsidian-vault/`（ルート直下）
 
 ## 手順
 
@@ -24,19 +24,20 @@ allowed-tools: Write, Read, Glob
    - 不足している情報があればユーザーに確認する
 
 2. **ファイル名を生成**
-   - フォーマット: `YYYYMMDD_HHmmss_<タイトル>.md`
-   - タイトルからファイル名に使えない文字を除去
-   - 例: `20260128_143052_リーダブルコード.md`
+   - フォーマット: `<タイトル>.md`（題名そのまま。日時は付けない）
+   - タイトルからファイル名に使えない文字（`/` `\` `:` `*` `?` `"` `<` `>` `|` `#` `^` `[` `]`）を除去
+   - 同名のファイルが既にある場合は上書きせず、ユーザーに確認する
+   - 例: `リーダブルコード.md`
 
-3. **現在時刻を取得**
-   - `date` コマンドで現在時刻を取得
+3. **今日の日付を取得**
+   - `date '+%Y-%m-%d'` で今日の日付を取得
 
 4. **メモファイルを作成**
    以下のテンプレートを使用:
 
    ```markdown
    ---
-   created: YYYY-MM-DD HH:mm
+   created: YYYY-MM-DD
    source: claude-code
    tags:
      - 読みたい本

@@ -10,11 +10,11 @@ allowed-tools: Write, Read, Glob, WebFetch
 
 # Source File 書誌情報追加
 
-書籍の書誌情報をObsidian vaultの `01_Source_File` に保存します。
+書籍の書誌情報をObsidian vaultの `References/` に保存します。
 
 ## 保存先
 
-`~/ghq/github.com/coyotekojote/obsidian-vault/01_Source_File/`
+`~/ghq/github.com/coyotekojote/obsidian-vault/References/`
 
 ## 手順
 
@@ -24,7 +24,7 @@ allowed-tools: Write, Read, Glob, WebFetch
    - 不足している情報があればユーザーに確認する（タイトルは必須）
 
 2. **重複チェック**
-   - Globで `01_Source_File/` 内に同名・類似ファイルがないか確認する
+   - Globで `References/` 内に同名・類似ファイルがないか確認する（Kindle 同期分も同じフォルダにある）
 
 3. **ファイル名を生成**
    - フォーマット: `<書籍タイトル>.md`
@@ -36,6 +36,8 @@ allowed-tools: Write, Read, Glob, WebFetch
 
    ```markdown
    ---
+   categories:
+     - "[[Books]]"
    created: YYYY-MM-DD
    ---
    # 書誌情報
@@ -44,7 +46,7 @@ allowed-tools: Write, Read, Glob, WebFetch
 
    ```
 
-   - frontmatterには `created` のみ記載する。tagsは入れない
+   - frontmatterには `categories`（`[[Books]]`）と `created` のみ記載する。tagsは入れない
    - `# 書誌情報` の下に1行で書誌情報を記載する
    - ISBNがある場合は次の行に記載する
    - 書誌情報の後は空行1つで終わる

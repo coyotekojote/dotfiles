@@ -10,11 +10,11 @@ allowed-tools: Write, Read, Glob
 
 # Obsidian Vault メモ追加
 
-作業中に見つけた知見やメモをObsidian vaultのinboxフォルダに保存します。
+作業中に見つけた知見やメモをObsidian vaultの `Clippings/` フォルダに保存します（AIが書いた文章は Clippings に置く方針）。
 
 ## 保存先
 
-`~/ghq/github.com/coyotekojote/obsidian-vault/01_Source_File/claude/`
+`~/ghq/github.com/coyotekojote/obsidian-vault/Clippings/`
 
 ## 手順
 
@@ -23,19 +23,20 @@ allowed-tools: Write, Read, Glob
    - それ以外なら全体をタイトルとして扱い、会話の文脈から内容を生成
 
 2. **ファイル名を生成**
-   - フォーマット: `YYYYMMDD_HHmmss_<タイトル>.md`
-   - タイトルからファイル名に使えない文字を除去
-   - 例: `20260124_143052_Reactのカスタムフック.md`
+   - フォーマット: `<タイトル>.md`（題名そのまま。日時は付けない）
+   - タイトルからファイル名に使えない文字（`/` `\` `:` `*` `?` `"` `<` `>` `|` `#` `^` `[` `]`）を除去
+   - 同名のファイルが既にある場合は上書きせず、ユーザーに確認する
+   - 例: `Reactのカスタムフック.md`
 
-3. **現在時刻を取得**
-   - `date` コマンドで現在時刻を取得
+3. **今日の日付を取得**
+   - `date '+%Y-%m-%d'` で今日の日付を取得
 
 4. **メモファイルを作成**
    以下のテンプレートを使用:
 
    ```markdown
    ---
-   created: YYYY-MM-DD HH:mm
+   created: YYYY-MM-DD
    source: claude-code
    tags:
      - claudeメモ
@@ -50,7 +51,7 @@ allowed-tools: Write, Read, Glob
    ```
 
 5. **保存先に書き込み**
-   - Write ツールを使って `~/ghq/github.com/coyotekojote/obsidian-vault/01_Source_File/claude/` に保存
+   - Write ツールを使って `~/ghq/github.com/coyotekojote/obsidian-vault/Clippings/` に保存
 
 6. **完了を報告**
    - 保存したファイルパスを表示
