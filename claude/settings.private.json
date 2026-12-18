@@ -32,7 +32,6 @@
   },
   "skillOverrides": {
     "note-images-to-pdf": "off",
-    "add-book-to-read": "off",
     "setup-serena-project": "off"
   },
   "statusLine": {
